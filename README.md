@@ -64,9 +64,15 @@ O primeiro cenário consiste em estudar como funciona um ataque de força bruta 
 
 **Resultados:**
 
-- Status: [A realizar]
+- Status: [Script implementado]
 - Serviço analisado: FTP.
 - Evidências: `images/ftp/`
+
+**Execução:**
+
+```bash
+bash scripts/teste-ftp.sh -h <ip-alvo>
+```
 
 ### 2. Automação de tentativas em formulário web (DVWA)
 
@@ -80,9 +86,18 @@ Neste cenário, será utilizada a aplicação DVWA para estudar tentativas autom
 
 **Resultados:**
 
-- Status: [A realizar]
+- Status: [Script implementado]
 - Aplicação: DVWA.
 - Evidências: `images/dvwa/`
+
+**Execução:**
+
+Instale a dependência e execute o teste a partir da raiz do projeto:
+
+```bash
+python3 -m pip install requests
+python3 scripts/teste_dvwa.py --url http://<ip-alvo>/dvwa/
+```
 
 ### 3. Password Spraying em SMB
 
@@ -96,9 +111,31 @@ O terceiro cenário aborda o conceito de Password Spraying, técnica que consist
 
 **Resultados:**
 
-- Status: [A realizar]
+- Status: [Script implementado]
 - Serviço analisado: SMB.
 - Evidências: `images/smb/`
+
+**Execução:**
+
+```bash
+bash scripts/teste-smb.sh -h <ip-alvo> -p password
+```
+
+## ▶️ Execução do conjunto de testes
+
+O script automatiza o reconhecimento com Nmap e executa os três cenários:
+
+```bash
+bash scripts/executar-testes.sh -t <ip-alvo> -d http://<ip-alvo>/dvwa/
+```
+
+Os resultados serão registrados em `docs/`. Registre manualmente as capturas em `images/ambiente/`,
+`images/ftp/`, `images/dvwa/` e `images/smb/`. Os testes unitários do formulário DVWA podem ser
+executados com:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
 
 ## 📚 Conceitos Estudados
 
@@ -146,6 +183,15 @@ cybersecurity-bruteforce-lab/
 │
 ├── wordlists/
 │   └── README.md
+│
+├── scripts/
+│   ├── executar-testes.sh
+│   ├── teste-ftp.sh
+│   ├── teste-smb.sh
+│   └── teste_dvwa.py
+│
+├── tests/
+│   └── test_dvwa.py
 │
 ├── images/
 │   ├── ambiente/

@@ -1,0 +1,4 @@
+docs/resultados-*.txt
+docs/nmap.txt
+__pycache__/
+*.py[cod]
